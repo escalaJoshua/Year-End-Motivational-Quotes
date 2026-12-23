@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f6f1">
+    <meta name="description" content="A gentle year-end reminder of how far you've come. Roll the dice for a color and a message just for you.">
+    <title>A Year, Held Gently</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="masthead">
+        <a class="wordmark" href="#" aria-label="A Year, Held Gently home">
+          <span class="wordmark-mark" aria-hidden="true">✳</span>
+          <span>A YEAR, HELD GENTLY</span>
+        </a>
+        <span class="edition">A little note for the year’s end</span>
+      </header>
+
+      <section class="experience" aria-labelledby="welcome-title">
+        <div class="intro">
+          <p class="eyebrow"><span class="eyebrow-line"></span> BEFORE THE YEAR TURNS</p>
+          <h1 id="welcome-title">Hey, <span>you.</span><br>Come sit with yourself a minute.</h1>
+          <p class="intro-copy">Before you rush into what comes next, let’s make a little room for everything you made it through.</p>
+        </div>
+
+        <section class="quote-card" id="quote-card" aria-label="Your year-end message" hidden>
+          <div class="card-topline">
+            <span class="card-label" id="card-label">YOUR YEAR-END NOTE</span>
+            <span class="color-name" id="color-name">WAITING FOR YOU</span>
+          </div>
+          <div class="quote-content" aria-live="polite" aria-atomic="true">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p class="quote-text" id="quote-text">Your message is waiting on the other side of a little roll.</p>
+            <p class="quote-signoff" id="quote-signoff">Take a breath. This one is yours.</p>
+            <p class="new-year-greeting">Happy New Year!</p>
+          </div>
+          <div class="card-footer">
+            <span class="footer-note">A reminder to keep</span>
+            <span class="footer-spark" aria-hidden="true">✳</span>
+          </div>
+        </section>
+
+        <div class="roll-area">
+          <p class="roll-prompt" id="roll-prompt">Tap the little die. It’ll choose a color and a note for you.</p>
+          <button class="roll-button" id="roll-button" type="button" aria-describedby="roll-prompt">
+            <span class="die-stage" aria-hidden="true">
+              <span class="die">
+                <span class="die-face face-front">
+                  <span class="pip p-center"></span>
+                </span>
+                <span class="die-face face-back">
+                  <span class="pip p-tl"></span><span class="pip p-ml"></span><span class="pip p-bl"></span>
+                  <span class="pip p-tr"></span><span class="pip p-mr"></span><span class="pip p-br"></span>
+                </span>
+                <span class="die-face face-right">
+                  <span class="pip p-tl"></span><span class="pip p-br"></span>
+                </span>
+                <span class="die-face face-left">
+                  <span class="pip p-tl"></span><span class="pip p-tr"></span><span class="pip p-center"></span>
+                  <span class="pip p-bl"></span><span class="pip p-br"></span>
+                </span>
+                <span class="die-face face-top">
+                  <span class="pip p-tl"></span><span class="pip p-tr"></span><span class="pip p-center"></span>
+                  <span class="pip p-bl"></span><span class="pip p-br"></span>
+                </span>
+                <span class="die-face face-bottom">
+                  <span class="pip p-tl"></span><span class="pip p-tr"></span>
+                  <span class="pip p-bl"></span><span class="pip p-br"></span>
+                </span>
+              </span>
+            </span>
+            <span class="button-copy">
+              <span class="button-label" id="button-label">ROLL THE DIE</span>
+              <span class="button-hint">One roll. One color. One note for you.</span>
+            </span>
+          </button>
+          <p class="privacy-note">No right answer. Just a moment for you.</p>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>Joshua Escala</span>
+        <span class="footer-year" id="footer-year"></span>
+      </footer>
+    </main>
+  </body>
+</html>
