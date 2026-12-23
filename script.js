@@ -67,11 +67,28 @@ const buttonLabel = document.querySelector("#button-label");
 const rollPrompt = document.querySelector("#roll-prompt");
 const die = document.querySelector(".die");
 const yearLabel = document.querySelector("#footer-year");
+const musicToggle = document.querySelector("#music-toggle");
+const musicLabel = document.querySelector("#music-label");
+const musicNote = document.querySelector("#music-note");
 
 let previousColor = -1;
 let previousMessage = -1;
 let completedRolls = 0;
 let isRolling = false;
+let audioContext = null;
+let musicMaster = null;
+let musicTimer = null;
+let suspendTimer = null;
+let isMusicPlaying = false;
+let musicManuallyPaused = false;
+const musicVoices = new Set();
+
+const melody = [
+  { bass: 110, notes: [440, 523.25, 659.25, 523.25] },
+  { bass: 87.31, notes: [349.23, 440, 523.25, 440] },
+  { bass: 130.81, notes: [392, 523.25, 659.25, 523.25] },
+  { bass: 98, notes: [392, 493.88, 587.33, 493.88] }
+];
 
 function chooseNewIndex(length, previousIndex) {
   if (length < 2) return 0;
@@ -83,11 +100,128 @@ function chooseNewIndex(length, previousIndex) {
   return index;
 }
 
+function playTone(frequency, startTime, duration, volume, waveform) {
+  const oscillator = audioContext.createOscillator();
+  const envelope = audioContext.createGain();
+
+  oscillator.type = waveform;
+  oscillator.frequency.setValueAtTime(frequency, startTime);
+  envelope.gain.setValueAtTime(0.0001, startTime);
+  envelope.gain.exponentialRampToValueAtTime(volume, startTime + 0.12);
+  envelope.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+  oscillator.connect(envelope);
+  envelope.connect(musicMaster);
+  oscillator.addEventListener("ended", () => {
+    musicVoices.delete(oscillator);
+    oscillator.disconnect();
+    envelope.disconnect();
+  }, { once: true });
+  oscillator.start(startTime);
+  oscillator.stop(startTime + duration + 0.04);
+  musicVoices.add(oscillator);
+}
+
+function scheduleMusicLoop(startDelay = 0) {
+  if (!isMusicPlaying || !audioContext) return;
+
+  const loopStart = audioContext.currentTime + startDelay + 0.12;
+  const barLength = 4;
+
+  melody.forEach((bar, barIndex) => {
+    const barStart = loopStart + barIndex * barLength;
+    playTone(bar.bass, barStart, 3.8, 0.045, "sine");
+    playTone(bar.bass * 2, barStart, 3.6, 0.018, "triangle");
+    bar.notes.forEach((frequency, noteIndex) => {
+      playTone(frequency, barStart + noteIndex * 0.92, 2.5, 0.11, "sine");
+    });
+  });
+
+  musicTimer = window.setTimeout(
+    scheduleMusicLoop,
+    (startDelay + melody.length * barLength) * 1000
+  );
+}
+
+function setMusicState(playing, status) {
+  isMusicPlaying = playing;
+  musicToggle.setAttribute("aria-pressed", String(playing));
+  musicLabel.textContent = playing ? "Pause gentle music" : "Play gentle music";
+  musicNote.textContent = status;
+}
+
+async function startMusic(startDelay = 0) {
+  const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextConstructor) {
+    musicNote.textContent = "Audio playback isn’t available in this browser.";
+    musicToggle.disabled = true;
+    return;
+  }
+
+  musicToggle.disabled = true;
+
+  try {
+    if (!audioContext) {
+      audioContext = new AudioContextConstructor();
+      musicMaster = audioContext.createGain();
+      musicMaster.gain.value = 0.0001;
+      musicMaster.connect(audioContext.destination);
+    }
+
+    window.clearTimeout(suspendTimer);
+    await audioContext.resume();
+    const now = audioContext.currentTime;
+    musicMaster.gain.cancelScheduledValues(now);
+    musicMaster.gain.setValueAtTime(0.0001, now);
+    musicMaster.gain.setValueAtTime(0.0001, now + startDelay);
+    musicMaster.gain.exponentialRampToValueAtTime(0.42, now + startDelay + 1.6);
+    setMusicState(
+      true,
+      startDelay ? "Your instrumental will begin with the quote." : "Playing a soft, original instrumental."
+    );
+    scheduleMusicLoop(startDelay);
+  } catch (error) {
+    setMusicState(false, "Music couldn’t start. Please try again.");
+    console.error("Unable to start background music.", error);
+  } finally {
+    musicToggle.disabled = false;
+  }
+}
+
+function pauseMusic() {
+  setMusicState(false, "Music paused.");
+  window.clearTimeout(musicTimer);
+  const now = audioContext.currentTime;
+  musicMaster.gain.cancelScheduledValues(now);
+  musicMaster.gain.setTargetAtTime(0.0001, now, 0.12);
+  musicVoices.forEach((voice) => voice.stop(now + 0.5));
+  suspendTimer = window.setTimeout(() => {
+    if (!isMusicPlaying && audioContext.state === "running") {
+      audioContext.suspend();
+    }
+  }, 600);
+}
+
+function toggleMusic() {
+  if (isMusicPlaying) {
+    musicManuallyPaused = true;
+    pauseMusic();
+  } else {
+    musicManuallyPaused = false;
+    startMusic();
+  }
+}
+
 function rollForNote() {
   if (isRolling) return;
 
   isRolling = true;
   button.disabled = true;
+  const rollDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1.15;
+  if (!isMusicPlaying && !musicManuallyPaused) {
+    startMusic(rollDelay);
+  }
+
   const colorIndex = chooseNewIndex(colors.length, previousColor);
   const messageIndex = chooseNewIndex(messages.length, previousMessage);
   const color = colors[colorIndex];
@@ -120,12 +254,16 @@ function rollForNote() {
     card.classList.remove("is-revealing");
     void card.offsetWidth;
     card.classList.add("is-revealing");
+    if (isMusicPlaying) {
+      musicNote.textContent = "Playing a soft, original instrumental.";
+    }
     buttonLabel.textContent = "ROLL AGAIN";
     rollPrompt.textContent = "The die landed on " + face + " — your color is " + color.name.toLowerCase() + ".";
     button.disabled = false;
     isRolling = false;
-  }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1150);
+  }, rollDelay * 1000);
 }
 
 button.addEventListener("click", rollForNote);
+musicToggle.addEventListener("click", toggleMusic);
 yearLabel.textContent = new Date().getFullYear();
