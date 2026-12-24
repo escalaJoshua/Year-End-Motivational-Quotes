@@ -81,6 +81,7 @@ let musicTimer = null;
 let suspendTimer = null;
 let isMusicPlaying = false;
 let musicManuallyPaused = false;
+let pageIsActive = true;
 const musicVoices = new Set();
 
 const melody = [
@@ -150,6 +151,8 @@ function setMusicState(playing, status) {
 }
 
 async function startMusic(startDelay = 0) {
+  if (!pageIsActive || document.hidden) return;
+
   const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
 
   if (!AudioContextConstructor) {
@@ -170,6 +173,11 @@ async function startMusic(startDelay = 0) {
 
     window.clearTimeout(suspendTimer);
     await audioContext.resume();
+    if (!pageIsActive || document.hidden) {
+      await audioContext.suspend();
+      return;
+    }
+
     const now = audioContext.currentTime;
     musicMaster.gain.cancelScheduledValues(now);
     musicMaster.gain.setValueAtTime(0.0001, now);
@@ -266,4 +274,18 @@ function rollForNote() {
 
 button.addEventListener("click", rollForNote);
 musicToggle.addEventListener("click", toggleMusic);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && isMusicPlaying) {
+    pauseMusic();
+  }
+});
+window.addEventListener("pagehide", () => {
+  pageIsActive = false;
+  if (isMusicPlaying) {
+    pauseMusic();
+  }
+});
+window.addEventListener("pageshow", () => {
+  pageIsActive = true;
+});
 yearLabel.textContent = new Date().getFullYear();
