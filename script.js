@@ -9,52 +9,64 @@ const colors = [
 
 const messages = [
   {
-    text: "Maybe someone left, and the quiet they left behind still knows exactly where to find you. Maybe you still reach for your phone to tell them something, then remember. I wish you could see what I see: not someone who was too hard to love, but someone who loved with an open heart, even when it cost them. You do not have to be over it by the end of the year. You only have to be kind to the person who is learning how to live around the ache.",
-    signoff: "Being left does not mean you were not worth staying for."
+    text: "Hi, I hope you know how proud I am of you. This year may have asked too much from you. You probably carried hopes, disappointments, fears, and responsibilities that nobody else could see, yet you still found a reason to wake up and try again. I wish I could sit beside you and tell you that the effort you gave was real, and that you never had to be perfect to deserve peace.",
+    signoff: "You have done your best, and I am so glad you are here. 🫶"
   },
   {
-    text: "There may be a name you still say in your head when something beautiful happens. A chair that looks too empty. A date on the calendar you hoped would feel easier by now. Grief does not keep time the way the year does; it comes in waves, even when you thought you had found shore. You do not have to make the missing smaller to prove you are healing. The love was real. Of course you still feel where it used to live.",
-    signoff: "You are allowed to carry love and keep living."
+    text: "Before you judge this year, please remember the moments no one was watching. Remember the morning you thought you could not face anything and did it anyway. Remember the kindness you gave even when your own heart felt tired. You may not realize how many small acts of courage added up to the person reading this today, but I hope you begin to see them now.",
+    signoff: "I am celebrating every quiet victory you survived. ✨"
   },
   {
-    text: "Some days, getting through the day was the whole story. You answered what you could, let the rest wait, and made it to bed with a heart that had been doing its best in the dark. Maybe nobody saw how much it took not to give up on yourself. I hope you know that survival is not an empty chapter. It is the page where, despite everything, you stayed. You are still here—and that matters more than a neat list of things achieved.",
-    signoff: "I’m glad the story still has you in it."
+    text: "There may have been days when getting out of bed felt like the hardest thing you did. If you took one step, answered one message, ate one meal, or simply breathed through the pain, that mattered. You may not have felt strong, but strength is not always a loud thing. Sometimes it is the quiet decision to stay and try once more.",
+    signoff: "I am so proud that you stayed. 🤍"
   },
   {
-    text: "If the person you loved became a stranger, if promises turned into silence, if you had to walk away while some part of you was begging to be chosen—please do not turn their leaving into a verdict on your worth. You can miss them and know you deserved better. You can wish it had worked and still be proud you stopped abandoning yourself to keep it alive. Both things can be true. Healing may be quiet, but every time you choose yourself, it is happening.",
-    signoff: "You deserved the same tenderness you kept giving away."
+    text: "You may look back and only see the things that changed or the plans that broke, but I hope you notice the person who survived them too. You learned things from pain that no comfort could have taught you. You became more careful with your heart, more honest with yourself, and more aware of who and what truly matters. You are not behind in life. You are becoming.",
+    signoff: "I believe in every version of you. 🌱"
   },
   {
-    text: "I know there were nights you reread old messages, looking for the moment everything changed, as if finding it could make the hurt make sense. You may never get the explanation you deserve. That is unfair, and it is okay to say so. But their silence is not the final word on your story. One day, slowly, the memories will take up less of the room. Until then, you do not have to pretend you are fine just to make other people comfortable.",
-    signoff: "You can miss them without going back to what hurt you."
+    text: "I know some things hurt because you cared deeply. The work you gave, the people you trusted, and the dreams you protected mattered, even if the outcome was painful or disappointing. Please do not punish yourself for hoping. It means your heart was brave enough to believe in something better. Carry the lesson, not the blame.",
+    signoff: "You were never foolish for caring. 💛"
   },
   {
-    text: "You were carrying more than you told anyone: the bill you worried about, the family member you tried to hold together, the work that followed you home, the fear you swallowed so everyone else could feel safe. If you got tired, it was because you were carrying something heavy—not because you were weak. You are allowed to put some of it down. You are allowed to need someone. You do not have to earn rest by reaching the point where you have nothing left.",
-    signoff: "You were a person in need of care, not a problem to solve."
+    text: "If no one has checked on the tired part of you, please let this be that moment. You have carried worry, responsibility, regret, and hope all at once, often while acting as if everything was okay. You do not always have to hold yourself together. You are allowed to rest, to speak honestly, to cry, and to let someone care for you.",
+    signoff: "Please let yourself be held, not just be strong. 🤍"
   },
   {
-    text: "Maybe this year you became very good at saying, “I’m okay,” because explaining the truth felt like one more thing you could not manage. I wish someone had sat beside you without asking you to make it sound smaller. You should not have had to be cheerful to be loved, useful to be kept, or easy to understand to be worth listening to. The tired, quiet, uncertain version of you deserved company too.",
-    signoff: "You did not have to perform being okay to deserve love."
+    text: "You do not need to pretend that this year was perfect or that losing things did not hurt. You can miss what was, regret what happened, and still know that you did the best you could in the situation you were in. Please stop being cruel to yourself in the places where you needed understanding most.",
+    signoff: "Be gentle with the person who survived this year. 🫂"
   },
   {
-    text: "You might be mourning a life you thought you would have by now: the home, the family, the work, the person who said they would stay. It can hurt to watch the calendar move when your heart is still standing in the room where the plan fell apart. You are not foolish for wanting those things. And you are not behind because life took a turn you did not choose. There is still a life here, with you in it, worthy of care today.",
-    signoff: "Your life is not over just because one dream changed."
+    text: "It is easy to look around and feel like everyone is moving ahead except you. But you have no idea how many hidden struggles others are carrying, and they have no idea how brave you have been. Your life is not a race. The fact that you are still opening your heart to tomorrow means you have not given up.",
+    signoff: "There is no shame in your pace. 🌿"
   },
   {
-    text: "For every version of you that you had to leave behind this year, I hope you can offer a little forgiveness. The you who stayed too long was trying to believe in love. The you who snapped was exhausted. The you who disappeared was trying to survive what they did not know how to explain. You can wish you had done some things differently without deciding you are beyond understanding. You were learning with the heart and strength you had then.",
-    signoff: "You are allowed to forgive the person you were while hurting."
+    text: "I wish you could forgive yourself the way you forgive someone you truly love. You made mistakes, and you may replay them late at night, wishing you had known better or chosen differently. But you were learning, hurting, tired, and trying all at the same time. That uncertain version of you deserves compassion, not punishment.",
+    signoff: "Please forgive yourself for being human. 🕊️"
   },
   {
-    text: "There were moments you thought you could not do one more hard thing, and then the morning came and you did the next small thing anyway. Not because it did not hurt. Not because you had some secret strength that never ran out. You did it because somewhere inside the hurting, you were still trying to care for your own life. If nobody has said it clearly: that was brave. You should not have had to be brave so often, but you were.",
-    signoff: "I hope you get to be held, not just be strong."
+    text: "Remember the things you once thought would break you. You faced difficult conversations, uncertain mornings, and feelings you could not put into words. You did not always know what to do, but you kept breathing and took the next small step. That is real courage, and it deserves to be remembered.",
+    signoff: "You were braver than you thought. 💪"
   },
   {
-    text: "As the year ends, you may still be carrying a heartbreak nobody knows how to ask about, a grief that returns without warning, or a struggle you have hidden so well that people assume you are fine. You do not have to arrive in January healed, hopeful, or ready to explain yourself. Come as you are. Take one breath, then another. Let tomorrow be a day you meet when it comes. For tonight, you have already made it through enough.",
-    signoff: "You can begin again without pretending it never hurt."
+    text: "As the year ends, I hope you do not feel that you have to arrive at January completely healed or ready. You are allowed to begin again while still feeling unsure. You are allowed to carry hope beside sadness and take one small step while the rest of the path remains unclear. Tomorrow will not ask you to be perfect.",
+    signoff: "Come into the new year just as you are. ✨"
   },
   {
-    text: "Before you call this year a failure, remember the things nobody could put on a chart: how many times you wiped your face and went back out, how carefully you loved even after love had hurt you, how you kept a small corner of yourself open to the possibility that things might feel different someday. You are not only what you lost, what you missed, or what you could not finish. You are also the person who made it through all of it.",
-    signoff: "I hope you stay long enough to meet the softer days."
+    text: "Before you judge this year too harshly, remember the things that may never appear on a list. Maybe you supported someone, listened to a friend, showed up for your family, tried again after a setback, or gave yourself permission to rest. Those moments mattered more than you think. A meaningful life is built one ordinary day at a time.",
+    signoff: "Small steps still count as progress. 🌱"
+  },
+  {
+    text: "You deserve to feel proud of the effort you gave this year, not only the results you achieved. Sometimes success looked like finishing an important task. Other times it looked like surviving a hard week or choosing to keep hope alive. Both count. You have been resilient, honest, and willing to grow.",
+    signoff: "You have done better than you realize. 💛"
+  },
+  {
+    text: "Whatever this year looked like, it taught you something worth carrying forward. It may have shown you what you value, who supports you, or what you no longer want to tolerate. Take the lessons with you, but do not let old disappointments continue to weigh you down. Leave some burdens in this year and enter the next with lighter hands.",
+    signoff: "You are ready for what comes next. 🌟"
+  },
+  {
+    text: "Before this year ends, I hope you take a moment to thank yourself. Thank yourself for staying, trying, learning, asking questions, making mistakes, and choosing to move forward when giving up would have been easier. This year may not have been perfect, but you made it through and gathered strength along the way.",
+    signoff: "I am rooting for you in the year ahead. 🫶"
   }
 ];
 
